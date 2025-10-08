@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package co.edu.unicauca.DesignPatterns.domain.entities;
 
 /**
@@ -9,5 +5,22 @@ package co.edu.unicauca.DesignPatterns.domain.entities;
  * @author Valentina
  */
 public class Evaluator {
-    
+    private String id;
+    private String name;
+    private String expertiseArea;
+
+    public Evaluator(String id, String name, String expertiseArea) {
+        this.id = id;
+        this.name = name;
+        this.expertiseArea = expertiseArea;
+    }
+
+    public String getId() { return id; }
+    public String getName() { return name; }
+    public String getExpertiseArea() { return expertiseArea; }
+
+    @Override
+    public String toString() {
+        return name + " - " + expertiseArea;
+    }
 }

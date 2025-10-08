@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package co.edu.unicauca.DesignPatterns.domain.entities;
 
 /**
@@ -9,5 +5,26 @@ package co.edu.unicauca.DesignPatterns.domain.entities;
  * @author Valentina
  */
 public class Resolution {
-    
+    private String number;
+    private LocalDate dateIssued;
+    private String description;
+
+    public Resolution(String number, LocalDate dateIssued, String description) {
+        this.number = number;
+        this.dateIssued = dateIssued;
+        this.description = description;
+    }
+
+    public String getNumber() { return number; }
+    public LocalDate getDateIssued() { return dateIssued; }
+    public String getDescription() { return description; }
+
+    @Override
+    public String toString() {
+        return "Resolution{" +
+                "number='" + number + '\'' +
+                ", dateIssued=" + dateIssued +
+                ", description='" + description + '\'' +
+                '}';
+    }
 }

@@ -9,5 +9,30 @@ package co.edu.unicauca.DesignPatterns.domain.entities;
  * @author Valentina
  */
 public class Department {
-    
+    private String name;
+    private List<Advisor> advisors;
+    private List<Evaluator> evaluators;
+
+    public Department(String name) {
+        this.name = name;
+    }
+
+    public String getName() { return name; }
+    public List<Advisor> getAdvisors() { return advisors; }
+    public List<Evaluator> getEvaluators() { return evaluators; }
+
+    public void setAdvisors(List<Advisor> advisors) {
+        this.advisors = advisors;
+    }
+
+    public void setEvaluators(List<Evaluator> evaluators) {
+        this.evaluators = evaluators;
+    }
+
+    @Override
+    public String toString() {
+        return "Department{" +
+                "name='" + name + '\'' +
+                '}';
+    }
 }
