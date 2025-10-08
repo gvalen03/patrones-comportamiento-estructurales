@@ -1,4 +1,4 @@
-package edu.unicauca.patrones.main;
+package co.edu.unicauca.DesignPatterns;
 
 public class Main {
     public static void main(String[] args) {

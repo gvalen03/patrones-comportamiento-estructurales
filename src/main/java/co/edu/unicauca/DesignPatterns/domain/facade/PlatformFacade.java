@@ -1,4 +1,4 @@
-package edu.unicauca.patrones.facade;
+package co.edu.unicauca.DesignPatterns.domain.facade;
 
 public class PlatformFacade {
     public void manageProject(String projectName) {

@@ -1,4 +1,4 @@
-package edu.unicauca.patrones.decorator;
+package co.edu.unicauca.DesignPatterns.decorator;
 
 public class Project {
     private String title;

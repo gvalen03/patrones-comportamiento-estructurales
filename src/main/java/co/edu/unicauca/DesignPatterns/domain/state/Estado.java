@@ -1,4 +1,4 @@
-package edu.unicauca.patrones.state;
+package co.edu.unicauca.DesignPatterns.domain.state;
 
 public interface Estado {
     void avanzar(ProyectoDeGrado proyecto);

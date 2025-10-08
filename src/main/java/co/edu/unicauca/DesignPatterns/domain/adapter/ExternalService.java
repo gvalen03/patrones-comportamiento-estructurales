@@ -1,4 +1,4 @@
-package edu.unicauca.patrones.adapter;
+package co.edu.unicauca.DesignPatterns.domain.adapter;
 
 public class ExternalService {
     public String getCompanyData() {
