@@ -3,16 +3,24 @@ package co.edu.unicauca.DesignPatterns.domain.facade;
 import co.edu.unicauca.DesignPatterns.domain.entities.Project;
 
 public class PlatformFacade {
-    // NUEVO: instancias de los subsistemas
+  
     private final EvaluationSystem evaluation = new EvaluationSystem();
     private final EvaluatorsAssignment assignment = new EvaluatorsAssignment();
 
     /**
-     * NUEVO: Fachada "real".
-     * 1) Evalúa el proyecto; 2) si aprueba, intenta asignar evaluadores.
+     * Fachada "real".
+     * 1) Evalúa el proyecto (devuelve una nota double).
+     * 2) Si la nota es suficiente (>= 70) intenta asignar evaluadores.
      */
     public void manageProject(Project project) {
-        if (evaluation.evaluate(project)) {
+        double score = evaluation.evaluate(project);
+        System.out.printf("Evaluación del proyecto '%s': %.2f%n", project.getTitle(), score);
+
+        // Umbral de aprobación (ajustable)
+        double passingThreshold = 70.0;
+        boolean approved = score >= passingThreshold;
+
+        if (approved) {
             if (assignment.assign(project)) {
                 System.out.println("Project successfully evaluated and assigned.");
             } else {
@@ -22,11 +30,6 @@ public class PlatformFacade {
             System.out.println("Project evaluation failed.");
         }
     }
-
-    /**
-     * ORIGINAL (lo conservamos para compatibilidad con cualquier código existente).
-     * Solo imprime. No la borramos.
-     */
     public void manageProject(String projectName) {
         System.out.println("Gestionando proyecto: " + projectName);
     }
