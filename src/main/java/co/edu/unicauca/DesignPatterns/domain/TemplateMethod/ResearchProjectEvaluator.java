@@ -22,8 +22,20 @@ public class ResearchProjectEvaluator extends ProjectEvaluator {
 
     @Override
     protected void reviewGoals(Project project) {
-        System.out.println("Evaluando los objetivos del proyecto...");
-        clearGoals = project.getGoals().split(" ").length > 5;
+        String goals = project.getGoals();
+
+        if (goals == null || goals.isBlank()) {
+            System.out.println("⚠️ No se definieron metas para el proyecto.");
+            project.setStatus("Rechazado");
+            return;
+        }
+
+        if (goals.toLowerCase().contains("prácticas") || goals.toLowerCase().contains("investigación")) {
+            System.out.println("Metas del proyecto válidas y alineadas con los objetivos institucionales.");
+        } else {
+            System.out.println("Las metas no cumplen con los objetivos académicos.");
+            project.setStatus("Revisión requerida");
+        }
     }
 
     @Override

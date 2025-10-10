@@ -20,10 +20,20 @@ public class ProfessionalPracticeEvaluator extends ProjectEvaluator {
 
     @Override
     protected void reviewGoals(Project project) {
-        System.out.println("Analizando metas prácticas...");
-        goalsAligned = project.getGoals().toLowerCase().contains("empresa")
-                || project.getGoals().toLowerCase().contains("sistema")
-                || project.getGoals().toLowerCase().contains("automatizar");
+        String goals = project.getGoals();
+
+        if (goals == null || goals.isBlank()) {
+            System.out.println("⚠️ No se definieron metas para el proyecto.");
+            project.setStatus("Rechazado");
+            return;
+        }
+
+        if (goals.toLowerCase().contains("prácticas") || goals.toLowerCase().contains("investigación")) {
+            System.out.println("Metas del proyecto válidas y alineadas con los objetivos institucionales.");
+        } else {
+            System.out.println("Las metas no cumplen con los objetivos académicos.");
+            project.setStatus("Revisión requerida");
+        }
     }
 
     @Override
