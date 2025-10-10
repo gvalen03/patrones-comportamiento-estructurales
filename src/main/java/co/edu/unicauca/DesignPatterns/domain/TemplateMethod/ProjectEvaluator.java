@@ -1,14 +1,23 @@
 package co.edu.unicauca.DesignPatterns.domain.TemplateMethod;
 
+import co.edu.unicauca.DesignPatterns.domain.entities.Project;
+
+/**
+ *
+ * @author Valentina
+ */
 public abstract class ProjectEvaluator {
-    public final void evaluate() {
-        reviewProblem();
-        reviewGoals();
-        reviewScope();
-        makeDecision();
+
+    // Método plantilla. Define el flujo común del proceso
+        public final void evaluate(Project project) {
+        reviewProblem(project);
+        reviewGoals(project);
+        reviewScope(project);
+        makeDecision(project);
     }
-    protected abstract void reviewProblem();
-    protected abstract void reviewGoals();
-    protected abstract void reviewScope();
-    protected abstract void makeDecision();
+
+    protected abstract void reviewProblem(Project project);
+    protected abstract void reviewGoals(Project project);
+    protected abstract void reviewScope(Project project);
+    protected abstract void makeDecision(Project project);
 }

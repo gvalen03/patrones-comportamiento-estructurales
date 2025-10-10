@@ -4,6 +4,8 @@
  */
 package co.edu.unicauca.DesignPatterns.domain.entities;
 
+import java.util.List;
+
 /**
  *
  * @author Valentina

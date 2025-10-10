@@ -1,45 +1,60 @@
 package co.edu.unicauca.DesignPatterns.domain.entities;
 
+import java.util.List;
+
 /**
  *
  * @author Valentina
  */
 public class Project {
     private String title;
-    private Student student;
-    private Advisor advisor;
-    private List<Evaluator> evaluators;
-    private String status; // Ej: "En Evaluación", "Aprobado", "Rechazado"
+    private String problem;
+    private String goals;
+    private String status;
+    private boolean evaluated;
+    private String decision;
 
-    public Project(String title, Student student, Advisor advisor) {
+    public Project(String title, String problem, String goals) {
         this.title = title;
-        this.student = student;
-        this.advisor = advisor;
-        this.status = "Inicio";
+        this.problem = problem;
+        this.goals = goals;
+        this.evaluated = false;
     }
 
-    // Getters y setters
-    public String getTitle() { return title; }
-    public Student getStudent() { return student; }
-    public Advisor getAdvisor() { return advisor; }
-    public List<Evaluator> getEvaluators() { return evaluators; }
-    public String getStatus() { return status; }
+    // --- Getters y Setters ---
 
-    public void setEvaluators(List<Evaluator> evaluators) {
-        this.evaluators = evaluators;
+    public String getTitle() {
+        return title;
+    }
+
+    public String getProblem() {
+        return problem;
+    }
+
+    public String getGoals() {
+        return goals;
+    }
+
+    public String getStatus() {
+        return status;
     }
 
     public void setStatus(String status) {
         this.status = status;
+        this.decision = status;
+        this.evaluated = true;
     }
 
-    @Override
-    public String toString() {
-        return "Project{" +
-                "title='" + title + '\'' +
-                ", student=" + student.getName() +
-                ", advisor=" + advisor.getName() +
-                ", status='" + status + '\'' +
-                '}';
+    public boolean isEvaluated() {
+        return evaluated;
+    }
+
+    public String getDecision() {
+        return decision;
+    }
+
+    public void setDecision(String decision) {
+        this.decision = decision;
+        this.evaluated = true;
     }
 }
