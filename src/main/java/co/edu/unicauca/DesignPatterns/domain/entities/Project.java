@@ -1,18 +1,19 @@
 package co.edu.unicauca.DesignPatterns.domain.entities;
 
-import java.util.List;
+import co.edu.unicauca.DesignPatterns.decorator.ProjectComponent;
 
 /**
  *
  * @author Valentina
  */
-public class Project {
+public class Project implements ProjectComponent{
     private String title;
     private String problem;
     private String goals;
     private String status;
     private boolean evaluated;
     private String decision;
+    String description;
 
     public Project(String title, String problem, String goals) {
         this.title = title;
@@ -20,9 +21,15 @@ public class Project {
         this.goals = goals;
         this.evaluated = false;
     }
+    
+        public Project(String title, String description) {
+        this.title = title;
+        this.description = description;
+    }
 
     // --- Getters y Setters ---
 
+    @Override
     public String getTitle() {
         return title;
     }
@@ -56,5 +63,10 @@ public class Project {
     public void setDecision(String decision) {
         this.decision = decision;
         this.evaluated = true;
+    }
+    
+    @Override
+    public String getDescription() {
+        return description;
     }
 }
