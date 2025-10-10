@@ -20,16 +20,28 @@ public class ProfessionalPracticeEvaluator extends ProjectEvaluator {
 
     @Override
     protected void reviewGoals(Project project) {
-        System.out.println("Analizando metas prácticas...");
-        goalsAligned = project.getGoals().toLowerCase().contains("empresa")
-                || project.getGoals().toLowerCase().contains("sistema")
-                || project.getGoals().toLowerCase().contains("automatizar");
+        String goals = project.getGoals();
+
+        if (goals == null || goals.isBlank()) {
+            System.out.println("No se definieron metas para el proyecto.");
+            project.setStatus("Rechazado");
+            goalsAligned = false;
+            return;
+        }
+
+        if (goals.toLowerCase().contains("prácticas") || goals.toLowerCase().contains("investigación")) {
+            System.out.println("Metas alineadas con los objetivos institucionales.");
+            goalsAligned = true;
+        } else {
+            System.out.println("Las metas no cumplen con los objetivos académicos.");
+            goalsAligned = false;
+        }
     }
 
     @Override
     protected void reviewScope(Project project) {
         System.out.println("Verificando el alcance y la viabilidad técnica...");
-        scopeRealistic = problemValid && goalsAligned; // Depende de los pasos previos
+        scopeRealistic = problemValid && goalsAligned;
     }
 
     @Override
@@ -39,7 +51,7 @@ public class ProfessionalPracticeEvaluator extends ProjectEvaluator {
             System.out.println("Proyecto APROBADO.");
         } else {
             project.setDecision("Rechazado - No cumple con los criterios mínimos.");
-            System.out.println("    Proyecto RECHAZADO.");
+            System.out.println("Proyecto RECHAZADO.");
         }
     }
 }

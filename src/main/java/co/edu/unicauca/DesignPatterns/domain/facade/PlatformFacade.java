@@ -3,7 +3,7 @@ package co.edu.unicauca.DesignPatterns.domain.facade;
 import co.edu.unicauca.DesignPatterns.domain.entities.Project;
 
 public class PlatformFacade {
-    // instancias de los subsistemas
+  
     private final EvaluationSystem evaluation = new EvaluationSystem();
     private final EvaluatorsAssignment assignment = new EvaluatorsAssignment();
 
@@ -30,10 +30,6 @@ public class PlatformFacade {
             System.out.println("Project evaluation failed.");
         }
     }
-
-    /**
-     * Versión original (solo imprime), la mantenemos para compatibilidad.
-     */
     public void manageProject(String projectName) {
         System.out.println("Gestionando proyecto: " + projectName);
     }
