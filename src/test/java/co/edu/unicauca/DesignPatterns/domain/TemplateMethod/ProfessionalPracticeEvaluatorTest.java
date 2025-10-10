@@ -21,11 +21,10 @@ public class ProfessionalPracticeEvaluatorTest {
 
     @Test
     void testEvaluateApprovedProject() {
-        // Proyecto que cumple con todos los criterios
         project = new Project(
                 "Automatización de procesos empresariales",
                 "Desarrollar un sistema que mejore la eficiencia de una empresa",
-                "Crear un sistema automatizado para la gestión empresarial"
+                "Crear un sistema automatizado para prácticas de gestión"
         );
 
         evaluator.evaluate(project);
